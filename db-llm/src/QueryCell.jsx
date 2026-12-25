@@ -257,19 +257,21 @@ function QueryCell({
                     </button>
                 </div>
                 <div className="cell-right-actions">
-                    {/* Query Pilot Button + inline mode controls in the same toolbar row */}
-                    <AIGeneratorButton
-                        onClick={() => qp.toggleForCell(cell.id)}
-                        isGenerating={qp.activeCellId === cell.id}
-                        disabled={false}
-                    />
-                    {showQueryPilot && (
-                        <QueryPilotModeControls
-                            mode={qp.mode}
-                            onModeChange={qp.setMode}
-                            onClose={qp.close}
+                    {/* Query Pilot Button + inline mode controls grouped as one Query Pilot capsule */}
+                    <div className={showQueryPilot ? 'qp-toolbar-group' : undefined}>
+                        <AIGeneratorButton
+                            onClick={() => qp.toggleForCell(cell.id)}
+                            isGenerating={qp.activeCellId === cell.id}
+                            disabled={false}
                         />
-                    )}
+                        {showQueryPilot && (
+                            <QueryPilotModeControls
+                                mode={qp.mode}
+                                onModeChange={qp.setMode}
+                                onClose={qp.close}
+                            />
+                        )}
+                    </div>
                     <button
                         className="cell-action-button"
                         onClick={toggleFullScreen}
@@ -291,26 +293,24 @@ function QueryCell({
 
             <div className="cell-editor-wrapper" ref={editorContainerRef}>
                 {showQueryPilot && (
-                    <div style={{ padding: '0 10px 10px 10px' }}>
-                        <QueryPilot
-                            layout="inline"
-                            showHeader={false}
-                            mode={qp.mode}
-                            onModeChange={qp.setMode}
-                            targetLabel="Query cell"
-                            currentQuery={cell.query}
-                            schema={schema}
-                            resolveCurrentQuery={() => queryRef.current}
-                            initialSession={qp.getSession(cell.id)}
-                            onSessionChange={(session) => qp.saveSession(cell.id, session)}
-                            onAccept={(newSql) => {
-                                onQueryChange(cell.id, newSql)
-                                qp.clearSession(cell.id)
-                                qp.close()
-                            }}
-                            onClose={() => qp.close()}
-                        />
-                    </div>
+                    <QueryPilot
+                        layout="inline"
+                        showHeader={false}
+                        mode={qp.mode}
+                        onModeChange={qp.setMode}
+                        targetLabel="Query cell"
+                        currentQuery={cell.query}
+                        schema={schema}
+                        resolveCurrentQuery={() => queryRef.current}
+                        initialSession={qp.getSession(cell.id)}
+                        onSessionChange={(session) => qp.saveSession(cell.id, session)}
+                        onAccept={(newSql) => {
+                            onQueryChange(cell.id, newSql)
+                            qp.clearSession(cell.id)
+                            qp.close()
+                        }}
+                        onClose={() => qp.close()}
+                    />
                 )}
                 <CodeMirror
                     value={cell.query}

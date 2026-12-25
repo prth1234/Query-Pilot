@@ -630,19 +630,21 @@ function QueryEditor({ onExecuteQuery, onCancelQuery, isExecuting, height = 250,
                     </div>
                 </div>
                 <div className="editor-actions">
-                    {/* AI Generator Button + inline mode controls in the same toolbar row */}
-                    <AIGeneratorButton
-                        onClick={() => qp.toggleForCell('editor')}
-                        disabled={false}
-                        isGenerating={qp.activeCellId === 'editor'}
-                    />
-                    {showQueryPilot && (
-                        <QueryPilotModeControls
-                            mode={qp.mode}
-                            onModeChange={qp.setMode}
-                            onClose={qp.close}
+                    {/* AI Generator Button + inline mode controls grouped as one Query Pilot capsule */}
+                    <div className={showQueryPilot ? 'qp-toolbar-group' : undefined}>
+                        <AIGeneratorButton
+                            onClick={() => qp.toggleForCell('editor')}
+                            disabled={false}
+                            isGenerating={qp.activeCellId === 'editor'}
                         />
-                    )}
+                        {showQueryPilot && (
+                            <QueryPilotModeControls
+                                mode={qp.mode}
+                                onModeChange={qp.setMode}
+                                onClose={qp.close}
+                            />
+                        )}
+                    </div>
 
                     {/* Fullscreen Toggle */}
                     <button
@@ -802,26 +804,24 @@ function QueryEditor({ onExecuteQuery, onCancelQuery, isExecuting, height = 250,
                         onKeyDown={handleKeyDown}
                     >
                         {showQueryPilot && (
-                            <Box sx={{ padding: '0 10px 10px 10px' }}>
-                                <QueryPilot
-                                    layout="inline"
-                                    showHeader={false}
-                                    mode={qp.mode}
-                                    onModeChange={qp.setMode}
-                                    targetLabel="Editor"
-                                    currentQuery={query}
-                                    schema={schema}
-                                    resolveCurrentQuery={() => queryRef.current}
-                                    initialSession={qp.getSession('editor')}
-                                    onSessionChange={(session) => qp.saveSession('editor', session)}
-                                    onAccept={(newSql) => {
-                                        setQuery(newSql)
-                                        qp.clearSession('editor')
-                                        qp.close()
-                                    }}
-                                    onClose={() => qp.close()}
-                                />
-                            </Box>
+                            <QueryPilot
+                                layout="inline"
+                                showHeader={false}
+                                mode={qp.mode}
+                                onModeChange={qp.setMode}
+                                targetLabel="Editor"
+                                currentQuery={query}
+                                schema={schema}
+                                resolveCurrentQuery={() => queryRef.current}
+                                initialSession={qp.getSession('editor')}
+                                onSessionChange={(session) => qp.saveSession('editor', session)}
+                                onAccept={(newSql) => {
+                                    setQuery(newSql)
+                                    qp.clearSession('editor')
+                                    qp.close()
+                                }}
+                                onClose={() => qp.close()}
+                            />
                         )}
                         <CodeMirror
                                 value={query}

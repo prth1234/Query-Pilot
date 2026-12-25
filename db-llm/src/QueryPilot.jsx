@@ -54,6 +54,7 @@ function QueryPilot({ currentQuery, schema, onAccept, onClose, layout = 'inline'
     const [diffLines, setDiffLines] = useState(initialSession?.diffLines || [])
     const textareaRef = useRef(null)
     const composerFieldRef = useRef(null)
+    const abortControllerRef = useRef(null)
 
     // Keep the lifted session in sync so remounting in another mode restores it
     useEffect(() => {
@@ -92,11 +93,12 @@ function QueryPilot({ currentQuery, schema, onAccept, onClose, layout = 'inline'
         return `Database schema:\n${tableLines.join('\n')}\n\n`
     }
 
-    const callLLM = async (systemPrompt, userPrompt) => {
+    const callLLM = async (systemPrompt, userPrompt, signal) => {
         const response = await fetch(`${API_BASE}/api/query-pilot`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ system_prompt: systemPrompt, user_prompt: userPrompt })
+            body: JSON.stringify({ system_prompt: systemPrompt, user_prompt: userPrompt }),
+            signal,
         })
         if (!response.ok) {
             const err = await response.json().catch(() => ({ detail: 'LLM request failed' }))
@@ -151,6 +153,14 @@ function QueryPilot({ currentQuery, schema, onAccept, onClose, layout = 'inline'
         return result
     }
 
+    const handleStop = () => {
+        if (abortControllerRef.current) {
+            abortControllerRef.current.abort()
+            abortControllerRef.current = null
+        }
+        setIsLoading(false)
+    }
+
     const handleRun = async () => {
         if (!prompt.trim()) return
         const intent = prompt
@@ -158,6 +168,9 @@ function QueryPilot({ currentQuery, schema, onAccept, onClose, layout = 'inline'
         setError(null)
         setIsLoading(true)
         setSuggestion(null)
+
+        const controller = new AbortController()
+        abortControllerRef.current = controller
 
         try {
             const liveQuery = resolveCurrentQuery ? resolveCurrentQuery() : currentQuery
@@ -180,15 +193,22 @@ CRITICAL RULES:
             const userPrompt = `USER INTENT: ${intent}
 ${hasQuery ? `\nCURRENT SQL IN EDITOR:\n${liveQuery}` : ''}`
 
-            const raw = await callLLM(systemPrompt, userPrompt)
+            const raw = await callLLM(systemPrompt, userPrompt, controller.signal)
             const sql = extractSQL(raw)
             setSuggestion(sql)
             setDiffLines(computeDiff(liveQuery || '', sql))
         } catch (e) {
+            if (e.name === 'AbortError') {
+                setPrompt(current => (current ? current : intent))
+                return
+            }
             setError(e.message)
             setPrompt(current => (current ? current : intent))
         } finally {
-            setIsLoading(false)
+            if (abortControllerRef.current === controller) {
+                abortControllerRef.current = null
+                setIsLoading(false)
+            }
         }
     }
 
@@ -279,13 +299,22 @@ ${hasQuery ? `\nCURRENT SQL IN EDITOR:\n${liveQuery}` : ''}`
                         </div>
                         <button
                             type="button"
-                            className="qp-send-btn"
-                            onClick={handleRun}
-                            disabled={isLoading || (!prompt.trim() && (!currentQuery || !currentQuery.trim()))}
-                            title="Run Query Pilot"
+                            className={`qp-send-btn${isLoading ? ' is-stop' : ''}`}
+                            onClick={isLoading ? handleStop : handleRun}
+                            disabled={!isLoading && (!prompt.trim() && (!currentQuery || !currentQuery.trim()))}
+                            title={isLoading ? "Stop generating" : "Run Query Pilot"}
+                            aria-label={isLoading ? "Stop generating" : "Run Query Pilot"}
                         >
                             {isLoading ? (
-                                <span className="qp-spinner" style={{ width: 12, height: 12 }} />
+                                <svg
+                                    width="12"
+                                    height="12"
+                                    viewBox="0 0 12 12"
+                                    fill="currentColor"
+                                    aria-hidden="true"
+                                >
+                                    <rect x="2" y="2" width="8" height="8" rx="2" />
+                                </svg>
                             ) : (
                                 <svg
                                     width="18"

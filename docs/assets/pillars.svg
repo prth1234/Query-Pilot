@@ -5,16 +5,17 @@
 text{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter','Segoe UI',Helvetica,Arial,sans-serif}
 .m{font-family:'SF Mono',ui-monospace,Menlo,Consolas,monospace}
 .fg{fill:#E6EDF3} .mut{fill:#8B949E} .dim{fill:#7D8590}
-.sky{fill:#38BDF8} .sky-s{stroke:#38BDF8}
-.amb{fill:#FBBF24} .amb-s{stroke:#FBBF24}
-.bd{fill:none;stroke:#E6EDF3;stroke-opacity:.2;stroke-width:1.2}
+.sky{fill:#58A6FF} .sky-s{stroke:#58A6FF}
+.amb{fill:#2CC854} .amb-s{stroke:#2CC854}
+.bd{fill:none;stroke:#E6EDF3;stroke-opacity:.18;stroke-width:1.2}
 
 .qp-c1{animation:qp-cw-s 8s ease-in-out infinite 0s}
 .qp-c2{animation:qp-cw-a 8s ease-in-out infinite 2s}
-.qp-c3{animation:qp-cw-s 8s ease-in-out infinite 4s}
+.qp-c3{animation:qp-cw-p 8s ease-in-out infinite 4s}
 .qp-c4{animation:qp-cw-a 8s ease-in-out infinite 6s}
-@keyframes qp-cw-s{0%,100%{stroke-opacity:.2;stroke:#E6EDF3}10%,22%{stroke-opacity:1;stroke:#38BDF8}}
-@keyframes qp-cw-a{0%,100%{stroke-opacity:.2;stroke:#E6EDF3}10%,22%{stroke-opacity:1;stroke:#FBBF24}}
+@keyframes qp-cw-s{0%,100%{stroke-opacity:.18;stroke:#E6EDF3}10%,22%{stroke-opacity:.9;stroke:#58A6FF}}
+@keyframes qp-cw-a{0%,100%{stroke-opacity:.18;stroke:#E6EDF3}10%,22%{stroke-opacity:.9;stroke:#2CC854}}
+@keyframes qp-cw-p{0%,100%{stroke-opacity:.18;stroke:#E6EDF3}10%,22%{stroke-opacity:.9;stroke:#A371F7}}
 
 .qp-draw{stroke-dasharray:80;stroke-dashoffset:80;animation:qp-dr 3s ease-in-out infinite alternate}
 .qp-d1{animation-delay:.4s} .qp-d2{animation-delay:.8s} .qp-d3{animation-delay:1.2s}
@@ -33,12 +34,13 @@ text{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter','Sego
 
 @media (prefers-color-scheme:light){
  .fg{fill:#24292F} .mut{fill:#57606A} .dim{fill:#6E7781}
- .sky{fill:#0284C7} .sky-s{stroke:#0284C7}
- .amb{fill:#D97706} .amb-s{stroke:#D97706}
- .bd{stroke:#24292F;stroke-opacity:.2}
+ .sky{fill:#0969DA} .sky-s{stroke:#0969DA}
+ .amb{fill:#1A7F37} .amb-s{stroke:#1A7F37}
+ .bd{stroke:#24292F;stroke-opacity:.18}
  .qp-bar-bg{stroke:#24292F;stroke-opacity:.12}
- @keyframes qp-cw-s{0%,100%{stroke-opacity:.2;stroke:#24292F}10%,22%{stroke-opacity:1;stroke:#0284C7}}
- @keyframes qp-cw-a{0%,100%{stroke-opacity:.2;stroke:#24292F}10%,22%{stroke-opacity:1;stroke:#D97706}}
+ @keyframes qp-cw-s{0%,100%{stroke-opacity:.18;stroke:#24292F}10%,22%{stroke-opacity:.9;stroke:#0969DA}}
+ @keyframes qp-cw-a{0%,100%{stroke-opacity:.18;stroke:#24292F}10%,22%{stroke-opacity:.9;stroke:#1A7F37}}
+ @keyframes qp-cw-p{0%,100%{stroke-opacity:.18;stroke:#24292F}10%,22%{stroke-opacity:.9;stroke:#8250DF}}
 }
 @media (prefers-reduced-motion:reduce){
  *{animation:none!important;transition:none!important}

@@ -420,15 +420,18 @@
 }
 
 /* Row Height Options */
-.results-table.row-height-compact .table-cell {
+.results-table.row-height-compact .table-cell,
+.results-table.row-height-compact .row-index {
     padding: 4px 12px !important;
 }
 
-.results-table.row-height-normal .table-cell {
+.results-table.row-height-normal .table-cell,
+.results-table.row-height-normal .row-index {
     padding: 10px 14px !important;
 }
 
-.results-table.row-height-comfortable .table-cell {
+.results-table.row-height-comfortable .table-cell,
+.results-table.row-height-comfortable .row-index {
     padding: 14px 16px !important;
 }
 

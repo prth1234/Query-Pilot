@@ -8,15 +8,16 @@
 text{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter','Segoe UI',Helvetica,Arial,sans-serif}
 .m{font-family:'SF Mono',ui-monospace,Menlo,Consolas,monospace}
 .fg{fill:#E6EDF3} .mut{fill:#8B949E} .dim{fill:#7D8590}
-.sky{fill:#38BDF8} .sky-s{stroke:#38BDF8}
-.amb{fill:#FBBF24} .amb-s{stroke:#FBBF24}
-.bd{fill:none;stroke:#E6EDF3;stroke-opacity:.2;stroke-width:1.2}
-.g1{stop-color:#E6EDF3} .g2{stop-color:#38BDF8} .g3{stop-color:#FBBF24}
+.sky{fill:#58A6FF} .sky-s{stroke:#58A6FF}
+.amb{fill:#2CC854} .amb-s{stroke:#2CC854}
+.pur{fill:#A371F7} .pur-s{stroke:#A371F7}
+.bd{fill:none;stroke:#E6EDF3;stroke-opacity:.18;stroke-width:1.2}
+.g1{stop-color:#E6EDF3} .g2{stop-color:#58A6FF} .g3{stop-color:#A371F7}
 
-.qp-ring{fill:none;stroke:#38BDF8;stroke-width:1.4;transform-box:fill-box;transform-origin:center;animation:qp-radar 2.4s ease-out infinite}
-.qp-dot{fill:#38BDF8;animation:qp-dotb 2.4s ease-in-out infinite}
+.qp-ring{fill:none;stroke:#2CC854;stroke-width:1.4;transform-box:fill-box;transform-origin:center;animation:qp-radar 2.4s ease-out infinite}
+.qp-dot{fill:#2CC854;animation:qp-dotb 2.4s ease-in-out infinite}
 @keyframes qp-radar{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.8);opacity:0}}
-@keyframes qp-dotb{0%,100%{opacity:1}50%{opacity:.4}}
+@keyframes qp-dotb{0%,100%{opacity:1}50%{opacity:.5}}
 
 .qp-tag-1{opacity:1;animation:qp-cyc-1 9s ease-in-out infinite}
 .qp-tag-2{opacity:0;animation:qp-cyc-2 9s ease-in-out infinite}
@@ -29,7 +30,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter','Sego
 @keyframes qp-blink{to{opacity:0}}
 
 .qp-term{animation:qp-tb 4.5s ease-in-out infinite}
-@keyframes qp-tb{0%,100%{stroke-opacity:.2;stroke:#E6EDF3}50%{stroke-opacity:.65;stroke:#38BDF8}}
+@keyframes qp-tb{0%,100%{stroke-opacity:.18;stroke:#E6EDF3}50%{stroke-opacity:.6;stroke:#A371F7}}
 
 .qp-pill-1{animation:qp-pw 6s ease-in-out infinite 0s}
 .qp-pill-2{animation:qp-pw 6s ease-in-out infinite 1.5s}
@@ -39,19 +40,20 @@ text{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter','Sego
 .qp-ptxt-2{animation:qp-pt 6s ease-in-out infinite 1.5s}
 .qp-ptxt-3{animation:qp-pt 6s ease-in-out infinite 3.0s}
 .qp-ptxt-4{animation:qp-pt 6s ease-in-out infinite 4.5s}
-@keyframes qp-pw{0%,100%{stroke-opacity:.2;stroke:#E6EDF3}12%,25%{stroke-opacity:1;stroke:#38BDF8}}
-@keyframes qp-pt{0%,100%{fill:#8B949E}12%,25%{fill:#38BDF8}}
+@keyframes qp-pw{0%,100%{stroke-opacity:.18;stroke:#E6EDF3}12%,25%{stroke-opacity:.9;stroke:#58A6FF}}
+@keyframes qp-pt{0%,100%{fill:#8B949E}12%,25%{fill:#E6EDF3}}
 
 @media (prefers-color-scheme:light){
  .fg{fill:#24292F} .mut{fill:#57606A} .dim{fill:#6E7781}
- .sky{fill:#0284C7} .sky-s{stroke:#0284C7}
- .amb{fill:#D97706} .amb-s{stroke:#D97706}
- .bd{stroke:#24292F;stroke-opacity:.2}
- .g1{stop-color:#24292F} .g2{stop-color:#0284C7} .g3{stop-color:#D97706}
- .qp-ring{stroke:#0284C7} .qp-dot{fill:#0284C7}
- @keyframes qp-tb{0%,100%{stroke-opacity:.2;stroke:#24292F}50%{stroke-opacity:.65;stroke:#0284C7}}
- @keyframes qp-pw{0%,100%{stroke-opacity:.2;stroke:#24292F}12%,25%{stroke-opacity:1;stroke:#0284C7}}
- @keyframes qp-pt{0%,100%{fill:#57606A}12%,25%{fill:#0284C7}}
+ .sky{fill:#0969DA} .sky-s{stroke:#0969DA}
+ .amb{fill:#1A7F37} .amb-s{stroke:#1A7F37}
+ .pur{fill:#8250DF} .pur-s{stroke:#8250DF}
+ .bd{stroke:#24292F;stroke-opacity:.18}
+ .g1{stop-color:#24292F} .g2{stop-color:#0969DA} .g3{stop-color:#8250DF}
+ .qp-ring{stroke:#1A7F37} .qp-dot{fill:#1A7F37}
+ @keyframes qp-tb{0%,100%{stroke-opacity:.18;stroke:#24292F}50%{stroke-opacity:.6;stroke:#8250DF}}
+ @keyframes qp-pw{0%,100%{stroke-opacity:.18;stroke:#24292F}12%,25%{stroke-opacity:.9;stroke:#0969DA}}
+ @keyframes qp-pt{0%,100%{fill:#57606A}12%,25%{fill:#24292F}}
 }
 @media (prefers-reduced-motion:reduce){
  *{animation:none!important;transition:none!important}

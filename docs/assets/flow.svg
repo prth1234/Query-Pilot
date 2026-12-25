@@ -10,9 +10,9 @@
 text{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter','Segoe UI',Helvetica,Arial,sans-serif}
 .m{font-family:'SF Mono',ui-monospace,Menlo,Consolas,monospace}
 .fg{fill:#E6EDF3} .mut{fill:#8B949E} .dim{fill:#7D8590}
-.sky{fill:#38BDF8} .sky-s{stroke:#38BDF8}
-.amb{fill:#FBBF24} .amb-s{stroke:#FBBF24}
-.bd{fill:none;stroke:#E6EDF3;stroke-opacity:.2;stroke-width:1.2}
+.sky{fill:#58A6FF} .sky-s{stroke:#58A6FF}
+.amb{fill:#2CC854} .amb-s{stroke:#2CC854}
+.bd{fill:none;stroke:#E6EDF3;stroke-opacity:.18;stroke-width:1.2}
 .qp-fl{stroke-dasharray:5 5;animation:qp-f 1.1s linear infinite}
 .qp-fl-rev{stroke-dasharray:4 5;animation:qp-fr 1.2s linear infinite}
 @keyframes qp-f{to{stroke-dashoffset:-10}}
@@ -29,33 +29,33 @@ text{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter','Sego
 .qp-t4{animation:qp-nt4 5s ease-in-out infinite}
 .qp-t5{animation:qp-nt5 5s ease-in-out infinite}
 
-@keyframes qp-nb1{0%,16%{stroke:#38BDF8;stroke-opacity:1;stroke-width:1.8}22%,94%{stroke:#E6EDF3;stroke-opacity:.2;stroke-width:1.2}100%{stroke:#38BDF8;stroke-opacity:1;stroke-width:1.8}}
-@keyframes qp-nb2{0%,14%{stroke:#E6EDF3;stroke-opacity:.2;stroke-width:1.2}20%,36%{stroke:#38BDF8;stroke-opacity:1;stroke-width:1.8}42%,100%{stroke:#E6EDF3;stroke-opacity:.2;stroke-width:1.2}}
-@keyframes qp-nb3{0%,34%{stroke:#E6EDF3;stroke-opacity:.2;stroke-width:1.2}40%,56%{stroke:#FBBF24;stroke-opacity:1;stroke-width:1.8}62%,100%{stroke:#E6EDF3;stroke-opacity:.2;stroke-width:1.2}}
-@keyframes qp-nb4{0%,54%{stroke:#E6EDF3;stroke-opacity:.2;stroke-width:1.2}60%,76%{stroke:#38BDF8;stroke-opacity:1;stroke-width:1.8}82%,100%{stroke:#E6EDF3;stroke-opacity:.2;stroke-width:1.2}}
-@keyframes qp-nb5{0%,74%{stroke:#E6EDF3;stroke-opacity:.2;stroke-width:1.2}80%,96%{stroke:#FBBF24;stroke-opacity:1;stroke-width:1.8}100%{stroke:#E6EDF3;stroke-opacity:.2;stroke-width:1.2}}
+@keyframes qp-nb1{0%,16%{stroke:#58A6FF;stroke-opacity:1;stroke-width:1.8}22%,94%{stroke:#E6EDF3;stroke-opacity:.18;stroke-width:1.2}100%{stroke:#58A6FF;stroke-opacity:1;stroke-width:1.8}}
+@keyframes qp-nb2{0%,14%{stroke:#E6EDF3;stroke-opacity:.18;stroke-width:1.2}20%,36%{stroke:#58A6FF;stroke-opacity:1;stroke-width:1.8}42%,100%{stroke:#E6EDF3;stroke-opacity:.18;stroke-width:1.2}}
+@keyframes qp-nb3{0%,34%{stroke:#E6EDF3;stroke-opacity:.18;stroke-width:1.2}40%,56%{stroke:#A371F7;stroke-opacity:1;stroke-width:1.8}62%,100%{stroke:#E6EDF3;stroke-opacity:.18;stroke-width:1.2}}
+@keyframes qp-nb4{0%,54%{stroke:#E6EDF3;stroke-opacity:.18;stroke-width:1.2}60%,76%{stroke:#58A6FF;stroke-opacity:1;stroke-width:1.8}82%,100%{stroke:#E6EDF3;stroke-opacity:.18;stroke-width:1.2}}
+@keyframes qp-nb5{0%,74%{stroke:#E6EDF3;stroke-opacity:.18;stroke-width:1.2}80%,96%{stroke:#2CC854;stroke-opacity:1;stroke-width:1.8}100%{stroke:#E6EDF3;stroke-opacity:.18;stroke-width:1.2}}
 
-@keyframes qp-nt1{0%,16%{fill:#38BDF8}22%,94%{fill:#E6EDF3}100%{fill:#38BDF8}}
-@keyframes qp-nt2{0%,14%{fill:#E6EDF3}20%,36%{fill:#38BDF8}42%,100%{fill:#E6EDF3}}
-@keyframes qp-nt3{0%,34%{fill:#E6EDF3}40%,56%{fill:#FBBF24}62%,100%{fill:#E6EDF3}}
-@keyframes qp-nt4{0%,54%{fill:#E6EDF3}60%,76%{fill:#38BDF8}82%,100%{fill:#E6EDF3}}
-@keyframes qp-nt5{0%,74%{fill:#E6EDF3}80%,96%{fill:#FBBF24}100%{fill:#E6EDF3}}
+@keyframes qp-nt1{0%,16%{fill:#58A6FF}22%,94%{fill:#E6EDF3}100%{fill:#58A6FF}}
+@keyframes qp-nt2{0%,14%{fill:#E6EDF3}20%,36%{fill:#58A6FF}42%,100%{fill:#E6EDF3}}
+@keyframes qp-nt3{0%,34%{fill:#E6EDF3}40%,56%{fill:#A371F7}62%,100%{fill:#E6EDF3}}
+@keyframes qp-nt4{0%,54%{fill:#E6EDF3}60%,76%{fill:#58A6FF}82%,100%{fill:#E6EDF3}}
+@keyframes qp-nt5{0%,74%{fill:#E6EDF3}80%,96%{fill:#2CC854}100%{fill:#E6EDF3}}
 
 @media (prefers-color-scheme:light){
  .fg{fill:#24292F} .mut{fill:#57606A} .dim{fill:#6E7781}
- .sky{fill:#0284C7} .sky-s{stroke:#0284C7}
- .amb{fill:#D97706} .amb-s{stroke:#D97706}
- .bd{stroke:#24292F;stroke-opacity:.2}
- @keyframes qp-nb1{0%,16%{stroke:#0284C7;stroke-opacity:1;stroke-width:1.8}22%,94%{stroke:#24292F;stroke-opacity:.2;stroke-width:1.2}100%{stroke:#0284C7;stroke-opacity:1;stroke-width:1.8}}
- @keyframes qp-nb2{0%,14%{stroke:#24292F;stroke-opacity:.2;stroke-width:1.2}20%,36%{stroke:#0284C7;stroke-opacity:1;stroke-width:1.8}42%,100%{stroke:#24292F;stroke-opacity:.2;stroke-width:1.2}}
- @keyframes qp-nb3{0%,34%{stroke:#24292F;stroke-opacity:.2;stroke-width:1.2}40%,56%{stroke:#D97706;stroke-opacity:1;stroke-width:1.8}62%,100%{stroke:#24292F;stroke-opacity:.2;stroke-width:1.2}}
- @keyframes qp-nb4{0%,54%{stroke:#24292F;stroke-opacity:.2;stroke-width:1.2}60%,76%{stroke:#0284C7;stroke-opacity:1;stroke-width:1.8}82%,100%{stroke:#24292F;stroke-opacity:.2;stroke-width:1.2}}
- @keyframes qp-nb5{0%,74%{stroke:#24292F;stroke-opacity:.2;stroke-width:1.2}80%,96%{stroke:#D97706;stroke-opacity:1;stroke-width:1.8}100%{stroke:#24292F;stroke-opacity:.2;stroke-width:1.2}}
- @keyframes qp-nt1{0%,16%{fill:#0284C7}22%,94%{fill:#24292F}100%{fill:#0284C7}}
- @keyframes qp-nt2{0%,14%{fill:#24292F}20%,36%{fill:#0284C7}42%,100%{fill:#24292F}}
- @keyframes qp-nt3{0%,34%{fill:#24292F}40%,56%{fill:#D97706}62%,100%{fill:#24292F}}
- @keyframes qp-nt4{0%,54%{fill:#24292F}60%,76%{fill:#0284C7}82%,100%{fill:#24292F}}
- @keyframes qp-nt5{0%,74%{fill:#24292F}80%,96%{fill:#D97706}100%{fill:#24292F}}
+ .sky{fill:#0969DA} .sky-s{stroke:#0969DA}
+ .amb{fill:#1A7F37} .amb-s{stroke:#1A7F37}
+ .bd{stroke:#24292F;stroke-opacity:.18}
+ @keyframes qp-nb1{0%,16%{stroke:#0969DA;stroke-opacity:1;stroke-width:1.8}22%,94%{stroke:#24292F;stroke-opacity:.18;stroke-width:1.2}100%{stroke:#0969DA;stroke-opacity:1;stroke-width:1.8}}
+ @keyframes qp-nb2{0%,14%{stroke:#24292F;stroke-opacity:.18;stroke-width:1.2}20%,36%{stroke:#0969DA;stroke-opacity:1;stroke-width:1.8}42%,100%{stroke:#24292F;stroke-opacity:.18;stroke-width:1.2}}
+ @keyframes qp-nb3{0%,34%{stroke:#24292F;stroke-opacity:.18;stroke-width:1.2}40%,56%{stroke:#8250DF;stroke-opacity:1;stroke-width:1.8}62%,100%{stroke:#24292F;stroke-opacity:.18;stroke-width:1.2}}
+ @keyframes qp-nb4{0%,54%{stroke:#24292F;stroke-opacity:.18;stroke-width:1.2}60%,76%{stroke:#0969DA;stroke-opacity:1;stroke-width:1.8}82%,100%{stroke:#24292F;stroke-opacity:.18;stroke-width:1.2}}
+ @keyframes qp-nb5{0%,74%{stroke:#24292F;stroke-opacity:.18;stroke-width:1.2}80%,96%{stroke:#1A7F37;stroke-opacity:1;stroke-width:1.8}100%{stroke:#24292F;stroke-opacity:.18;stroke-width:1.2}}
+ @keyframes qp-nt1{0%,16%{fill:#0969DA}22%,94%{fill:#24292F}100%{fill:#0969DA}}
+ @keyframes qp-nt2{0%,14%{fill:#24292F}20%,36%{fill:#0969DA}42%,100%{fill:#24292F}}
+ @keyframes qp-nt3{0%,34%{fill:#24292F}40%,56%{fill:#8250DF}62%,100%{fill:#24292F}}
+ @keyframes qp-nt4{0%,54%{fill:#24292F}60%,76%{fill:#0969DA}82%,100%{fill:#24292F}}
+ @keyframes qp-nt5{0%,74%{fill:#24292F}80%,96%{fill:#1A7F37}100%{fill:#24292F}}
 }
 @media (prefers-reduced-motion:reduce){
  *{animation:none!important}
