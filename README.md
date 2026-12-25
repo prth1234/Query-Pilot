@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/assets/hero.svg" alt="Query Pilot: Schema-aware SQL generation, execution, and self-healing debugging" width="100%" />
+  <img src="docs/assets/hero.svg?v=2" alt="Query Pilot: Schema-aware SQL generation, execution, and self-healing debugging" width="100%" />
 </div>
 
 <br/>
