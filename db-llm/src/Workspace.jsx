@@ -11,9 +11,11 @@ import Notification from './Notification'
 import './Workspace.css'
 import { MdSettingsInputHdmi } from "react-icons/md";
 import ThemeSettings from './ThemeSettings'
+import { QueryPilotProvider } from './QueryPilotContext'
+import QueryPilotShells from './QueryPilotPanels'
 
 
-function Workspace({ database, connectionDetails, onDisconnect, theme, onUpdateConnection, toggleTheme, themeMode, setThemeMode }) {
+function WorkspaceInner({ database, connectionDetails, onDisconnect, theme, onUpdateConnection, toggleTheme, themeMode, setThemeMode }) {
     const [viewMode, setViewMode] = useState(() => localStorage.getItem('viewMode') || 'editor') // 'editor' or 'notebook'
     const [isSettingsModalOpen, setIsSettingsModalOpen] = useState(false)
 
@@ -236,6 +238,7 @@ function Workspace({ database, connectionDetails, onDisconnect, theme, onUpdateC
 
     return (
         <Box className="workspace-container">
+            <QueryPilotShells />
             {notification && (
                 <div style={{ position: 'fixed', top: '96px', right: '24px', zIndex: 1000 }}>
                     <Notification
@@ -399,6 +402,14 @@ function Workspace({ database, connectionDetails, onDisconnect, theme, onUpdateC
                 onDisconnect={onDisconnect}
             />
         </Box>
+    )
+}
+
+function Workspace(props) {
+    return (
+        <QueryPilotProvider>
+            <WorkspaceInner {...props} />
+        </QueryPilotProvider>
     )
 }
 

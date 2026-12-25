@@ -1,6 +1,4 @@
 import { useState, useRef, useEffect } from 'react'
-import queryPilotLogo from './assets/query-pilot-logo.png'
-import { FaArrowCircleUp } from "react-icons/fa"
 import './QueryPilot.css'
 
 const API_BASE = 'http://localhost:8000'
@@ -13,20 +11,75 @@ const API_BASE = 'http://localhost:8000'
  *   schema         – { tables: [...] } for context
  *   onAccept(sql)  – called when user accepts a suggestion
  *   onClose()      – called to dismiss the panel
+ *   layout         – 'inline' | 'floating' | 'docked' (presentation only)
+ *   mode/onModeChange – display-mode switcher shown in the header
+ *   onMinimize     – when provided, shows a minimize button (floating/docked)
+ *   initialSession/onSessionChange – lift session state so switching
+ *                    inline/floating/docked or minimizing keeps prompt + suggestion
+ *   resolveCurrentQuery – freshest editor SQL getter (floating/docked shells)
+ *   onHeaderPointerDown – drag handler hook used by the floating shell
  */
-function QueryPilot({ currentQuery, schema, onAccept, onClose }) {
-    const [prompt, setPrompt] = useState('')
-    const [suggestion, setSuggestion] = useState(null)
+export function QueryPilotModeControls({ mode, onModeChange, onClose }) {
+    return (
+        <div className="qp-inline-controls">
+            {onModeChange && (
+                <div className="qp-mode-toggle" role="group" aria-label="Query Pilot display mode">
+                    {[
+                        { value: 'inline', label: 'Inline' },
+                        { value: 'floating', label: 'Float' },
+                        { value: 'docked', label: 'Dock' },
+                    ].map(m => (
+                        <button
+                            key={m.value}
+                            type="button"
+                            className={`qp-mode-btn ${mode === m.value ? 'active' : ''}`}
+                            onClick={() => onModeChange(m.value)}
+                            title={`Show Query Pilot ${m.label.toLowerCase()}`}
+                        >
+                            {m.label}
+                        </button>
+                    ))}
+                </div>
+            )}
+            <button type="button" className="qp-close-btn" onClick={onClose} title="Close Query Pilot">✕</button>
+        </div>
+    )
+}
+
+function QueryPilot({ currentQuery, schema, onAccept, onClose, layout = 'inline', mode, onModeChange, onMinimize, showHeader = true, initialSession, onSessionChange, resolveCurrentQuery, onHeaderPointerDown }) {
+    const [prompt, setPrompt] = useState(initialSession?.prompt || '')
+    const [suggestion, setSuggestion] = useState(initialSession?.suggestion || null)
     const [isLoading, setIsLoading] = useState(false)
-    const [error, setError] = useState(null)
-    const [diffLines, setDiffLines] = useState([])
+    const [error, setError] = useState(initialSession?.error || null)
+    const [diffLines, setDiffLines] = useState(initialSession?.diffLines || [])
     const textareaRef = useRef(null)
+    const composerFieldRef = useRef(null)
+
+    // Keep the lifted session in sync so remounting in another mode restores it
+    useEffect(() => {
+        onSessionChange?.({ prompt, suggestion, diffLines, error, isLoading })
+    }, [prompt, suggestion, diffLines, error, isLoading, onSessionChange])
 
     // Auto-focus the textarea
     useEffect(() => {
         if (textareaRef.current) {
             textareaRef.current.focus()
         }
+    }, [])
+
+    // Track whether the CSS-grid auto-growing composer field is multiline
+    // so the pill switches to a rounded rect and anchors the send button bottom-right.
+    useEffect(() => {
+        const field = composerFieldRef.current
+        if (!field) return
+        const update = () => {
+            field.closest('.qp-composer')?.classList.toggle('is-multiline', field.offsetHeight > 24)
+        }
+        update()
+        if (typeof ResizeObserver === 'undefined') return
+        const ro = new ResizeObserver(update)
+        ro.observe(field)
+        return () => ro.disconnect()
     }, [])
 
     // Build schema context string
@@ -100,12 +153,15 @@ function QueryPilot({ currentQuery, schema, onAccept, onClose }) {
 
     const handleRun = async () => {
         if (!prompt.trim()) return
+        const intent = prompt
+        setPrompt('')
         setError(null)
         setIsLoading(true)
         setSuggestion(null)
 
         try {
-            const hasQuery = Boolean(currentQuery && currentQuery.trim())
+            const liveQuery = resolveCurrentQuery ? resolveCurrentQuery() : currentQuery
+            const hasQuery = Boolean(liveQuery && liveQuery.trim())
             const schemaCtx = buildSchemaContext()
             
             const systemPrompt = `You are an elite SQL Database Architect and helpful Query Pilot AI advisor.
@@ -121,15 +177,16 @@ CRITICAL RULES:
 5. DO NOT use markdown code blocks (\`\`\`). Only return plain text (where comments start with #).
 6. IF you are fixing/optimizing a query, only return the corrected SQL (plus any advice as '#' comments).`
             
-            const userPrompt = `USER INTENT: ${prompt}
-${hasQuery ? `\nCURRENT SQL IN EDITOR:\n${currentQuery}` : ''}`
+            const userPrompt = `USER INTENT: ${intent}
+${hasQuery ? `\nCURRENT SQL IN EDITOR:\n${liveQuery}` : ''}`
 
             const raw = await callLLM(systemPrompt, userPrompt)
             const sql = extractSQL(raw)
             setSuggestion(sql)
-            setDiffLines(computeDiff(currentQuery || '', sql))
+            setDiffLines(computeDiff(liveQuery || '', sql))
         } catch (e) {
             setError(e.message)
+            setPrompt(current => (current ? current : intent))
         } finally {
             setIsLoading(false)
         }
@@ -148,6 +205,10 @@ ${hasQuery ? `\nCURRENT SQL IN EDITOR:\n${currentQuery}` : ''}`
         setDiffLines([])
     }
 
+    const suggestions = currentQuery && currentQuery.trim()
+        ? ['Explain this query', 'Optimize this query', 'Add a LIMIT clause', 'Rewrite this using CTEs']
+        : ['List all tables', 'Show the schema of the main tables', 'Count rows per table', 'Write an example JOIN query']
+
     const handleKeyDown = (e) => {
         // Enter sends, Shift + Enter creates new line
         if (e.key === 'Enter' && !e.shiftKey) {
@@ -157,62 +218,92 @@ ${hasQuery ? `\nCURRENT SQL IN EDITOR:\n${currentQuery}` : ''}`
     }
 
     return (
-        <div className="qp-panel">
+        <div className={`qp-panel qp-panel--${layout}`}>
             {/* Header */}
-            <div className="qp-header">
+            {showHeader && (
+            <div className="qp-header" onPointerDown={onHeaderPointerDown}>
                 <div className="qp-header-left">
-                    <div className="qp-logo-wrap">
-                        <img src={queryPilotLogo} alt="Query Pilot" className="qp-logo" />
-                    </div>
-                    <span className="qp-title">Query Pilot</span>
-                    <span className="qp-badge">AI</span>
+                    {layout === 'floating' && (
+                        <div className="qp-drag-grip" aria-hidden="true" title="Drag to move">
+                            {Array.from({ length: 6 }, (_, i) => <span key={i} />)}
+                        </div>
+                    )}
                 </div>
                 <div className="qp-header-right">
+                    {onModeChange && (
+                        <div className="qp-mode-toggle" role="group" aria-label="Query Pilot display mode">
+                            {[
+                                { value: 'inline', label: 'Inline' },
+                                { value: 'floating', label: 'Float' },
+                                { value: 'docked', label: 'Dock' },
+                            ].map(m => (
+                                <button
+                                    key={m.value}
+                                    type="button"
+                                    className={`qp-mode-btn ${(mode || layout) === m.value ? 'active' : ''}`}
+                                    onClick={() => onModeChange(m.value)}
+                                    title={`Show Query Pilot ${m.label.toLowerCase()}`}
+                                >
+                                    {m.label}
+                                </button>
+                            ))}
+                        </div>
+                    )}
+                    {onMinimize && (
+                        <button className="qp-close-btn" onClick={onMinimize} title="Minimize Query Pilot">−</button>
+                    )}
                     <button className="qp-close-btn" onClick={onClose} title="Close Query Pilot">✕</button>
                 </div>
             </div>
+            )}
 
-            {/* Input area */}
+            {/* Input area — pill composer with send inside */}
             <div className="qp-input-section">
-                <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
-                    <div className="qp-magic-textarea-wrap" style={{ flex: 1 }}>
-                        <div className="qp-magic-textarea-glow" />
-                        <textarea
-                            ref={textareaRef}
-                            className="qp-magic-textarea"
-                            placeholder={currentQuery && currentQuery.trim() ? "Describe how to optimize or fix the current query..." : "Describe the SQL to generate (e.g., Get all active users)..."}
-                            value={prompt}
-                            onChange={e => setPrompt(e.target.value)}
-                            onKeyDown={handleKeyDown}
-                            rows={1}
-                        />
+                <div className="qp-composer-wrap">
+                    <div className="qp-composer-glow" aria-hidden="true" />
+                    <div className="qp-composer">
+                        <div
+                            ref={composerFieldRef}
+                            className="qp-composer-field"
+                            data-replicated-value={prompt}
+                        >
+                            <textarea
+                                ref={textareaRef}
+                                className="qp-magic-textarea"
+                                placeholder={currentQuery && currentQuery.trim() ? "Describe how to optimize or fix the current query..." : "Describe the SQL to generate (e.g., Get all active users)..."}
+                                value={prompt}
+                                onChange={e => setPrompt(e.target.value)}
+                                onKeyDown={handleKeyDown}
+                                rows={1}
+                            />
+                        </div>
+                        <button
+                            type="button"
+                            className="qp-send-btn"
+                            onClick={handleRun}
+                            disabled={isLoading || (!prompt.trim() && (!currentQuery || !currentQuery.trim()))}
+                            title="Run Query Pilot"
+                        >
+                            {isLoading ? (
+                                <span className="qp-spinner" style={{ width: 12, height: 12 }} />
+                            ) : (
+                                <svg
+                                    width="18"
+                                    height="18"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="4.2"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <path d="M12 19V5" />
+                                    <path d="M5.5 11.5 12 5l6.5 6.5" />
+                                </svg>
+                            )}
+                        </button>
                     </div>
-                    <button
-                        onClick={handleRun}
-                        disabled={isLoading || (!prompt.trim() && (!currentQuery || !currentQuery.trim()))}
-                        style={{
-                            background: 'transparent',
-                            color: 'var(--success-fg)',
-                            border: 'none',
-                            width: '32px',
-                            height: '32px',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            fontSize: '28px',
-                            cursor: isLoading || (!prompt.trim() && (!currentQuery || !currentQuery.trim())) ? 'not-allowed' : 'pointer',
-                            padding: 0,
-                            margin: 0,
-                            flexShrink: 0,
-                            transition: 'transform 0.1s, opacity 0.2s',
-                            opacity: isLoading || (!prompt.trim() && (!currentQuery || !currentQuery.trim())) ? 0.3 : 1
-                        }}
-                        title="Run Query Pilot"
-                        onMouseDown={e => e.currentTarget.style.transform = 'scale(0.92)'}
-                        onMouseUp={e => e.currentTarget.style.transform = 'scale(1)'}
-                    >
-                        {isLoading ? <span className="qp-spinner" style={{ width: 16, height: 16 }} /> : <FaArrowCircleUp />}
-                    </button>
                 </div>
             </div>
 
@@ -221,6 +312,28 @@ ${hasQuery ? `\nCURRENT SQL IN EDITOR:\n${currentQuery}` : ''}`
                 <div className="qp-error">
                     <span className="qp-error-icon">⚠</span>
                     <span>{error}</span>
+                </div>
+            )}
+
+            {/* Suggestion CTAs (floating/docked empty state) */}
+            {layout !== 'inline' && !suggestion && !isLoading && !prompt && (
+                <div className="qp-suggestions">
+                    <span className="qp-suggestions-label">Try asking</span>
+                    <div className="qp-suggestions-list">
+                        {suggestions.map(s => (
+                            <button
+                                key={s}
+                                type="button"
+                                className="qp-suggestion-chip"
+                                onClick={() => {
+                                    setPrompt(s)
+                                    textareaRef.current?.focus()
+                                }}
+                            >
+                                {s}
+                            </button>
+                        ))}
+                    </div>
                 </div>
             )}
 

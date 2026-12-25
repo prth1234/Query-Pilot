@@ -31,8 +31,21 @@
     color: var(--fg-default);
 }
 
+.ai-generator-button.active {
+    opacity: 1;
+}
+
 .ai-generator-button.generating {
-    opacity: 0.7;
+    opacity: 1;
+}
+
+.ai-status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--success-fg);
+    flex-shrink: 0;
+    margin-left: 2px;
 }
 
 .ai-generator-button.disabled {

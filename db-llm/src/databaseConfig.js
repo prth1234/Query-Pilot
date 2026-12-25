@@ -33,7 +33,7 @@ export const databases = [
             { name: 'host', label: 'Host', type: 'text', placeholder: 'localhost', required: true },
             { name: 'port', label: 'Port', type: 'number', placeholder: '5432', required: true },
             { name: 'database', label: 'Database Name', type: 'text', placeholder: 'postgres', required: true },
-            { name: 'user', label: 'Username', type: 'text', placeholder: 'postgres', required: true },
+            { name: 'user', label: 'Username', type: 'text', placeholder: 'parthsingh', required: true },
             { name: 'password', label: 'Password', type: 'password', placeholder: '••••••••', required: true },
         ]
     },

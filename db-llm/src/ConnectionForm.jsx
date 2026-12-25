@@ -179,42 +179,48 @@ function ConnectionForm({ database, onBack, onConnect }) {
         }
     }
 
+    // Required-field check takes precedence so empty fields get a clear message,
+    // not just a pattern mismatch (or silence).
+    const validateValue = (fieldName, value) => {
+        const field = database.connectionFields.find(f => f.name === fieldName)
+        if (!value) {
+            return field?.required
+                ? { isValid: false, message: `${field.label} is required` }
+                : { isValid: true, message: '' }
+        }
+        return validateField(fieldName, value)
+    }
+
     const handleInputChange = (fieldName, value) => {
         setFormData(prev => ({
             ...prev,
             [fieldName]: value
         }))
 
-        // Validate on change if field has value
-        if (value) {
-            const validation = validateField(fieldName, value)
-            setValidationState(prev => ({
-                ...prev,
-                [fieldName]: validation
-            }))
-        } else {
-            setValidationState(prev => {
-                const newState = { ...prev }
-                delete newState[fieldName]
-                return newState
-            })
-        }
+        // Always record validation (including for empty values) so clearing a
+        // required field immediately shows its error instead of failing silently.
+        setValidationState(prev => ({
+            ...prev,
+            [fieldName]: validateValue(fieldName, value)
+        }))
     }
 
     const validateForm = () => {
-        const allValid = database.connectionFields.every(field => {
-            if (field.required && !formData[field.name]) {
-                return false
+        const nextValidation = {}
+        let firstInvalidField = null
+
+        database.connectionFields.forEach(field => {
+            const validation = validateValue(field.name, formData[field.name] || '')
+            nextValidation[field.name] = validation
+            if (!validation.isValid && !firstInvalidField) {
+                firstInvalidField = field.name
             }
-            if (formData[field.name]) {
-                const validation = validateField(field.name, formData[field.name])
-                return validation.isValid
-            }
-            return !field.required
         })
 
-        if (!allValid) {
-            alert('Please fix all validation errors before proceeding')
+        setValidationState(nextValidation)
+
+        if (firstInvalidField) {
+            document.getElementById(firstInvalidField)?.focus()
             return false
         }
         return true
@@ -348,6 +354,10 @@ function ConnectionForm({ database, onBack, onConnect }) {
         }
     }
 
+    const validationErrors = database.connectionFields.filter(
+        field => validationState[field.name] && !validationState[field.name].isValid
+    )
+
     return (
         <Box className="connection-form-container">
             <Button onClick={onBack} variant="invisible" className="back-button">
@@ -366,16 +376,35 @@ function ConnectionForm({ database, onBack, onConnect }) {
                 </Box>
             </Box>
 
-            <Box as="form" onSubmit={handleDirectConnect} className="connection-form">
+            <Box as="form" onSubmit={handleDirectConnect} className="connection-form" noValidate>
+                {validationErrors.length > 0 && (
+                    <div className="form-validation-summary" role="alert">
+                        <strong>Please fix the following before continuing:</strong>
+                        <ul>
+                            {validationErrors.map(field => (
+                                <li key={field.name}>
+                                    <button
+                                        type="button"
+                                        className="validation-summary-link"
+                                        onClick={() => document.getElementById(field.name)?.focus()}
+                                    >
+                                        {field.label}: {validationState[field.name].message}
+                                    </button>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                )}
+
                 <div className="form-fields-grid">
                     {database.connectionFields.map((field) => {
                         const validation = validationState[field.name]
                         const hasValue = formData[field.name]
-                        const isValid = validation?.isValid
-                        const isInvalid = hasValue && validation && !validation.isValid
+                        const isInvalid = validation && !validation.isValid
+                        const showValid = hasValue && validation?.isValid
 
                         return (
-                            <div key={field.name} className={`form-field-wrapper ${isInvalid ? 'invalid' : ''} ${isValid ? 'valid' : ''}`}>
+                            <div key={field.name} className={`form-field-wrapper ${isInvalid ? 'invalid' : ''} ${showValid ? 'valid' : ''}`}>
                                 <label htmlFor={field.name} className="form-label">
                                     {field.label}
                                     {field.required && <span className="required">*</span>}
@@ -390,7 +419,9 @@ function ConnectionForm({ database, onBack, onConnect }) {
                                             required={field.required}
                                             value={formData[field.name] || ''}
                                             onChange={(e) => handleInputChange(field.name, e.target.value)}
-                                            className={`form-textarea ${isInvalid ? 'error' : ''} ${isValid ? 'success' : ''}`}
+                                            className={`form-textarea ${isInvalid ? 'error' : ''} ${showValid ? 'success' : ''}`}
+                                            aria-invalid={isInvalid ? true : undefined}
+                                            aria-describedby={isInvalid ? `${field.name}-error` : undefined}
                                         />
                                     ) : (
                                         <div style={{ position: 'relative', width: '100%', display: 'flex' }}>
@@ -402,7 +433,9 @@ function ConnectionForm({ database, onBack, onConnect }) {
                                                 required={field.required}
                                                 value={formData[field.name] || ''}
                                                 onChange={(e) => handleInputChange(field.name, e.target.value)}
-                                                className={`form-input ${isInvalid ? 'error' : ''} ${isValid ? 'success' : ''}`}
+                                                className={`form-input ${isInvalid ? 'error' : ''} ${showValid ? 'success' : ''}`}
+                                                aria-invalid={isInvalid ? true : undefined}
+                                                aria-describedby={isInvalid ? `${field.name}-error` : undefined}
                                                 style={field.type === 'password' ? { paddingRight: '35px' } : {}}
                                             />
                                             {field.type === 'password' && (
@@ -411,7 +444,7 @@ function ConnectionForm({ database, onBack, onConnect }) {
                                                     onClick={() => setShowPassword(!showPassword)}
                                                     style={{
                                                         position: 'absolute',
-                                                        right: isValid ? '45px' : '10px',
+                                                        right: showValid ? '45px' : '10px',
                                                         top: '50%',
                                                         transform: 'translateY(-50%)',
                                                         background: 'none',
@@ -429,7 +462,7 @@ function ConnectionForm({ database, onBack, onConnect }) {
                                         </div>
                                     )}
 
-                                    {isValid && (
+                                    {showValid && (
                                         <div className="validation-checkmark">
                                             <svg viewBox="0 0 16 16" width="16" height="16">
                                                 <path fillRule="evenodd" d="M13.78 4.22a.75.75 0 010 1.06l-7.25 7.25a.75.75 0 01-1.06 0L2.22 9.28a.75.75 0 011.06-1.06L6 10.94l6.72-6.72a.75.75 0 011.06 0z"></path>
@@ -439,7 +472,7 @@ function ConnectionForm({ database, onBack, onConnect }) {
                                 </div>
 
                                 {isInvalid && validation.message && (
-                                    <span className="validation-error">{validation.message}</span>
+                                    <span id={`${field.name}-error`} className="validation-error">{validation.message}</span>
                                 )}
 
                                 {field.helpText && !isInvalid && (

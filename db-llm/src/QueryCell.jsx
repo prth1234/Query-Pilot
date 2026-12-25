@@ -9,7 +9,8 @@ import { PlayIcon, TrashIcon, ScreenFullIcon, ScreenNormalIcon, ChevronDownIcon,
 import { TbCancel } from "react-icons/tb"
 import { createSQLAutocomplete } from './sqlAutocomplete'
 import AIGeneratorButton from './AIGeneratorButton'
-import QueryPilot from './QueryPilot'
+import QueryPilot, { QueryPilotModeControls } from './QueryPilot'
+import { useQueryPilot } from './queryPilotHook'
 import ResultsTable from './ResultsTable'
 import './QueryCell.css'
 
@@ -31,15 +32,34 @@ function QueryCell({
     const isExecuting = cell.isExecuting || false
     const [isFullScreen, setIsFullScreen] = useState(false)
     const [isCollapsed, setIsCollapsed] = useState(false)
-    const [showQueryPilot, setShowQueryPilot] = useState(false)
+    const qp = useQueryPilot()
+    const { registerCell, unregisterCell } = qp
     const viewRef = useRef(null)
     const queryRef = useRef(cell.query)
+    const schemaRef = useRef(schema)
+    const onQueryChangeRef = useRef(onQueryChange)
+    const qpApiRef = useRef({
+        label: 'Query cell',
+        getQuery: () => queryRef.current,
+        getSchema: () => schemaRef.current,
+        applySql: (sql) => onQueryChangeRef.current(cell.id, sql),
+    })
+    const showQueryPilot = qp.mode === 'inline' && qp.activeCellId === cell.id
+    useEffect(() => {
+        registerCell(cell.id, qpApiRef)
+        return () => unregisterCell(cell.id)
+    }, [registerCell, unregisterCell, cell.id])
     const editorContainerRef = useRef(null)
 
     // Update query ref when cell query changes
     useEffect(() => {
         queryRef.current = cell.query
     }, [cell.query])
+
+    useEffect(() => {
+        schemaRef.current = schema
+        onQueryChangeRef.current = onQueryChange
+    })
 
     const onCreateEditor = (view) => {
         viewRef.current = view
@@ -237,12 +257,19 @@ function QueryCell({
                     </button>
                 </div>
                 <div className="cell-right-actions">
-                    {/* Query Pilot Button */}
+                    {/* Query Pilot Button + inline mode controls in the same toolbar row */}
                     <AIGeneratorButton
-                        onClick={() => setShowQueryPilot(!showQueryPilot)}
-                        isGenerating={showQueryPilot}
+                        onClick={() => qp.toggleForCell(cell.id)}
+                        isGenerating={qp.activeCellId === cell.id}
                         disabled={false}
                     />
+                    {showQueryPilot && (
+                        <QueryPilotModeControls
+                            mode={qp.mode}
+                            onModeChange={qp.setMode}
+                            onClose={qp.close}
+                        />
+                    )}
                     <button
                         className="cell-action-button"
                         onClick={toggleFullScreen}
@@ -265,14 +292,23 @@ function QueryCell({
             <div className="cell-editor-wrapper" ref={editorContainerRef}>
                 {showQueryPilot && (
                     <div style={{ padding: '0 10px 10px 10px' }}>
-                        <QueryPilot 
+                        <QueryPilot
+                            layout="inline"
+                            showHeader={false}
+                            mode={qp.mode}
+                            onModeChange={qp.setMode}
+                            targetLabel="Query cell"
                             currentQuery={cell.query}
                             schema={schema}
+                            resolveCurrentQuery={() => queryRef.current}
+                            initialSession={qp.getSession(cell.id)}
+                            onSessionChange={(session) => qp.saveSession(cell.id, session)}
                             onAccept={(newSql) => {
                                 onQueryChange(cell.id, newSql)
-                                setShowQueryPilot(false)
+                                qp.clearSession(cell.id)
+                                qp.close()
                             }}
-                            onClose={() => setShowQueryPilot(false)}
+                            onClose={() => qp.close()}
                         />
                     </div>
                 )}

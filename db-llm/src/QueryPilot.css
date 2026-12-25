@@ -7,13 +7,10 @@
     display: flex;
     flex-direction: column;
     background: var(--bg-card);
-    border: 1px solid color-mix(in srgb, var(--accent-tertiary) 30%, transparent);
-    border-radius: 10px;
+    border: none;
+    border-radius: 12px;
     overflow: hidden;
-    box-shadow:
-        0 0 0 1px color-mix(in srgb, var(--accent-tertiary) 10%, transparent),
-        0 8px 32px rgba(0, 0, 0, 0.6),
-        0 0 60px color-mix(in srgb, var(--accent-tertiary) 6%, transparent);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     animation: qp-slide-in 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     margin-top: 8px;
@@ -36,8 +33,8 @@
     align-items: center;
     justify-content: space-between;
     padding: 10px 14px;
-    background: linear-gradient(135deg, var(--bg-canvas-subtle) 0%, var(--bg-card) 100%);
-    border-bottom: 1px solid color-mix(in srgb, var(--accent-tertiary) 20%, transparent);
+    background: transparent;
+    border-bottom: none;
     flex-shrink: 0;
 }
 
@@ -93,18 +90,19 @@
     display: flex;
     background: var(--bg-canvas-subtle);
     border: 1px solid var(--border-subtle);
-    border-radius: 8px;
+    border-radius: 999px;
     padding: 2px;
     gap: 2px;
 }
 
 .qp-mode-btn {
-    padding: 4px 10px;
-    border-radius: 6px;
+    padding: 2px 8px;
+    border-radius: 999px;
     border: none;
     background: transparent;
     color: var(--fg-muted);
-    font-size: 11px;
+    font-size: 10px;
+    line-height: 1.3;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.18s ease;
@@ -118,18 +116,18 @@
 }
 
 .qp-mode-btn.active {
-    background: color-mix(in srgb, var(--accent-tertiary) 25%, transparent);
-    color: var(--accent-tertiary);
-    border: 1px solid color-mix(in srgb, var(--accent-tertiary) 45%, transparent);
-    box-shadow: 0 0 10px color-mix(in srgb, var(--accent-tertiary) 20%, transparent);
+    background: color-mix(in srgb, var(--fg-default) 10%, transparent);
+    color: var(--fg-default);
+    border: 1px solid var(--border-default);
+    box-shadow: none;
 }
 
 /* ── Close Button ───────────────────────────── */
 .qp-close-btn {
     width: 22px;
     height: 22px;
-    border-radius: 6px;
-    border: 1px solid var(--border-subtle);
+    border-radius: 999px;
+    border: none;
     background: transparent;
     color: var(--fg-muted);
     font-size: 11px;
@@ -142,15 +140,14 @@
 }
 
 .qp-close-btn:hover {
-    color: var(--danger-fg);
-    border-color: color-mix(in srgb, var(--danger-fg) 40%, transparent);
-    background: var(--danger-muted);
+    color: var(--fg-default);
+    background: color-mix(in srgb, var(--fg-default) 8%, transparent);
 }
 
 /* ── Input Section ─────────────────────────── */
 .qp-input-section {
-    padding: 10px 14px;
-    border-bottom: 1px solid var(--border-subtle);
+    padding: 8px 14px;
+    border-bottom: none;
     flex-shrink: 0;
 }
 
@@ -175,10 +172,10 @@
     border-radius: 9px;
     background: conic-gradient(
         from 0deg,
-        color-mix(in srgb, var(--accent-tertiary) 70%, transparent),
-        color-mix(in srgb, var(--accent-secondary) 70%, transparent),
-        color-mix(in srgb, var(--success-fg) 50%, transparent),
-        color-mix(in srgb, var(--accent-tertiary) 70%, transparent)
+        color-mix(in srgb, var(--accent-tertiary) 35%, transparent),
+        color-mix(in srgb, var(--accent-secondary) 35%, transparent),
+        color-mix(in srgb, var(--success-fg) 25%, transparent),
+        color-mix(in srgb, var(--accent-tertiary) 35%, transparent)
     );
     opacity: 0;
     filter: blur(6px);
@@ -189,7 +186,7 @@
 }
 
 .qp-magic-input-wrap:focus-within .qp-magic-glow {
-    opacity: 0.8;
+    opacity: 0.35;
 }
 
 @keyframes qp-glow-rotate {
@@ -216,7 +213,7 @@
 
 .qp-magic-input:focus {
     border-color: var(--accent-fg);
-    box-shadow: 0 0 0 3px var(--accent-muted);
+    box-shadow: 0 0 0 2px var(--accent-muted);
 }
 
 .qp-magic-input::placeholder {
@@ -238,10 +235,10 @@
     border-radius: 9px;
     background: conic-gradient(
         from 0deg,
-        color-mix(in srgb, var(--accent-tertiary) 50%, transparent),
-        color-mix(in srgb, var(--accent-secondary) 50%, transparent),
-        color-mix(in srgb, var(--success-fg) 30%, transparent),
-        color-mix(in srgb, var(--accent-tertiary) 50%, transparent)
+        color-mix(in srgb, var(--accent-tertiary) 26%, transparent),
+        color-mix(in srgb, var(--accent-secondary) 26%, transparent),
+        color-mix(in srgb, var(--success-fg) 14%, transparent),
+        color-mix(in srgb, var(--accent-tertiary) 26%, transparent)
     );
     opacity: 0;
     filter: blur(4px);
@@ -252,7 +249,7 @@
 }
 
 .qp-magic-textarea-wrap:focus-within .qp-magic-textarea-glow {
-    opacity: 0.5;
+    opacity: 0.22;
 }
 
 .qp-magic-textarea {
@@ -270,12 +267,14 @@
     resize: none;
     transition: border-color 0.2s;
     line-height: 1.4;
+    max-height: 160px;
+    overflow-y: auto;
     box-sizing: border-box;
 }
 
 .qp-magic-textarea:focus {
     border-color: var(--accent-fg);
-    box-shadow: 0 0 0 3px var(--accent-muted);
+    box-shadow: 0 0 0 2px var(--accent-muted);
 }
 
 .qp-magic-textarea::placeholder {
@@ -664,4 +663,474 @@
     display: flex;
     justify-content: flex-end;
     gap: 8px;
+}
+
+/* ── Attached-context chip (target cell) ─────── */
+.qp-context-chip {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--accent-tertiary) 14%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent-tertiary) 35%, transparent);
+    color: var(--fg-muted);
+    max-width: 110px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ── Floating / docked layouts ───────────────── */
+.qp-panel--floating,
+.qp-panel--docked {
+    height: 100%;
+    min-height: 0;
+    margin-top: 0;
+    flex: 1;
+    min-width: 0;
+}
+
+.qp-panel--floating .qp-header,
+.qp-panel--docked .qp-header {
+    order: 1;
+}
+
+.qp-panel--floating .qp-header {
+    cursor: grab;
+}
+
+.qp-panel--floating .qp-header:active {
+    cursor: grabbing;
+}
+
+.qp-panel--floating .qp-result,
+.qp-panel--docked .qp-result,
+.qp-panel--floating .qp-skeleton,
+.qp-panel--docked .qp-skeleton {
+    order: 2;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.qp-panel--floating .qp-error,
+.qp-panel--docked .qp-error {
+    order: 3;
+}
+
+.qp-panel--floating .qp-input-section,
+.qp-panel--docked .qp-input-section {
+    order: 4;
+    margin-top: auto;
+    border-bottom: none;
+    border-top: none;
+}
+
+.qp-panel--floating .qp-diff-view,
+.qp-panel--docked .qp-diff-view {
+    max-height: none;
+    flex: 1;
+}
+
+/* ── Floating shell ──────────────────────────── */
+.qp-floating {
+    position: fixed;
+    z-index: 1200;
+    display: flex;
+}
+
+.qp-resize-handle {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 18px;
+    height: 18px;
+    cursor: nwse-resize;
+    z-index: 6;
+}
+
+/* Drag grip (2×3 dots) — floating panel affordance */
+.qp-drag-grip {
+    display: grid;
+    grid-template-columns: repeat(3, 3px);
+    gap: 2px;
+    padding: 2px;
+    flex-shrink: 0;
+    transform: rotate(90deg);
+}
+
+.qp-drag-grip span {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--fg-muted);
+    opacity: 0.8;
+}
+
+/* ── Docked shell ────────────────────────────── */
+.qp-docked {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100dvh;
+    z-index: 1200;
+    display: flex;
+    background: var(--bg-canvas);
+    border-left: 1px solid var(--border-subtle);
+    border-top-left-radius: 14px;
+    border-top-right-radius: 14px;
+    box-shadow: none;
+}
+
+.qp-panel--docked {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    animation: none;
+}
+
+.qp-panel--docked .qp-header {
+    padding: 12px 16px 8px;
+}
+
+.qp-panel--docked .qp-suggestions {
+    padding: 12px 16px 8px;
+}
+
+.qp-panel--docked .qp-input-section {
+    padding: 10px 16px 14px;
+}
+
+.qp-docked--minimized {
+    display: none;
+}
+
+/* Docked is in-flow: the workspace shrinks by the dock width (set from
+   DockedQueryPilot via --qp-dock-width) instead of being overlaid. */
+.workspace-container:has(> .qp-docked:not(.qp-docked--minimized)) {
+    margin-right: var(--qp-dock-width, 384px);
+    transition: margin-right 0.18s ease;
+}
+
+.qp-dock-resize {
+    position: absolute;
+    left: -3px;
+    top: 0;
+    bottom: 0;
+    width: 6px;
+    z-index: 10;
+    cursor: ew-resize;
+    touch-action: none;
+}
+
+.qp-dock-resize:hover {
+    background: color-mix(in srgb, var(--border-default) 60%, transparent);
+}
+
+/* ── Minimized launcher pill ─────────────────── */
+.qp-launcher {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 1200;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border-radius: 999px;
+    background: var(--bg-card);
+    border: none;
+    color: var(--fg-default);
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.qp-launcher:hover {
+    background: var(--bg-canvas-subtle);
+}
+
+.qp-launcher-logo {
+    width: 18px;
+    height: 18px;
+}
+
+/* Small screens: floating panel becomes a bottom sheet */
+@media (max-width: 640px) {
+    .qp-floating {
+        left: 8px !important;
+        right: 8px;
+        top: auto !important;
+        bottom: 8px;
+        width: auto !important;
+        height: 70dvh !important;
+    }
+
+    .qp-docked {
+        width: 100vw !important;
+    }
+
+    .qp-dock-resize {
+        display: none;
+    }
+
+    .workspace-container:has(> .qp-docked:not(.qp-docked--minimized)) {
+        margin-right: 0;
+    }
+}
+
+/* ── Suggestion CTAs (floating/docked empty state) ── */
+.qp-suggestions {
+    order: 2;
+    padding: 16px 14px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.qp-suggestions-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+}
+
+.qp-suggestions-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.qp-suggestion-chip {
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border-default);
+    background: transparent;
+    color: var(--fg-default);
+    font-family: inherit;
+    font-size: 12px;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.qp-suggestion-chip:hover {
+    border-color: var(--fg-muted);
+    background: transparent;
+}
+
+.qp-inline-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.qp-panel--inline {
+    margin-top: 0;
+    border-radius: 10px;
+    box-shadow: none;
+    overflow: visible;
+    background: transparent;
+}
+
+.qp-panel--inline .qp-header {
+    padding: 4px 10px 2px;
+}
+
+.qp-panel--inline .qp-input-section {
+    padding: 6px 0 8px;
+}
+
+.qp-composer-wrap {
+    position: relative;
+    border-radius: 999px;
+}
+
+.qp-composer-wrap:has(.qp-composer.is-multiline) {
+    border-radius: 16px;
+}
+
+.qp-composer-glow {
+    display: none;
+}
+
+.qp-panel--inline .qp-composer {
+    position: relative;
+    z-index: 1;
+    padding: 2px 3px 2px 12px;
+    gap: 6px;
+    background: var(--bg-canvas);
+}
+
+.qp-panel--inline .qp-composer:focus-within {
+    background: var(--bg-canvas);
+}
+
+.qp-panel--inline .qp-composer-glow {
+    display: block;
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    background: conic-gradient(
+        from 0deg,
+        color-mix(in srgb, var(--accent-tertiary) 35%, transparent),
+        color-mix(in srgb, var(--accent-secondary) 35%, transparent),
+        color-mix(in srgb, var(--success-fg) 22%, transparent),
+        color-mix(in srgb, var(--accent-tertiary) 35%, transparent)
+    );
+    opacity: 0.08;
+    filter: blur(5px);
+    pointer-events: none;
+    z-index: 0;
+    animation: qp-glow-rotate 4s linear infinite;
+    transition: opacity 0.3s;
+}
+
+.qp-panel--inline .qp-composer-wrap:focus-within .qp-composer-glow {
+    opacity: 0.38;
+}
+
+.qp-panel--inline .qp-composer.is-multiline {
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+
+.qp-panel--inline .qp-composer-field::after,
+.qp-panel--inline .qp-composer-field .qp-magic-textarea {
+    font-size: 12.5px;
+    line-height: 18px;
+    min-height: 18px;
+    max-height: 96px;
+}
+
+.qp-panel--inline .qp-send-btn {
+    width: 26px;
+    height: 20px;
+}
+
+.qp-panel--inline .qp-send-btn svg {
+    width: 13px;
+    height: 13px;
+}
+
+/* ── Pill composer (send inside the input bar) ── */
+.qp-composer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-sizing: border-box;
+    background: color-mix(in srgb, var(--fg-default) 6%, var(--bg-canvas));
+    border: 1px solid var(--border-default);
+    border-radius: 999px;
+    padding: 4px 4px 4px 16px;
+    transition: background-color 0.15s ease, border-color 0.15s ease, border-radius 0.15s ease;
+}
+
+.qp-composer.is-multiline {
+    align-items: flex-end;
+    border-radius: 16px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+}
+
+.qp-composer:focus-within {
+    background: color-mix(in srgb, var(--fg-default) 9%, var(--bg-canvas));
+    border-color: var(--border-default);
+}
+
+.qp-composer-field {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    align-items: center;
+}
+
+.qp-composer-field::after,
+.qp-composer-field .qp-magic-textarea {
+    grid-area: 1 / 1 / 2 / 2;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: normal;
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    border: none;
+    min-height: 20px;
+    max-height: 120px;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.qp-composer-field::after {
+    content: attr(data-replicated-value) " ";
+    white-space: pre-wrap;
+    visibility: hidden;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.qp-composer-field .qp-magic-textarea {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+    color: var(--fg-default);
+    resize: none;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.qp-composer-field .qp-magic-textarea:focus {
+    border: none;
+    box-shadow: none;
+}
+
+.qp-composer-field .qp-magic-textarea::placeholder {
+    color: var(--fg-muted);
+    font-style: normal;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.qp-send-btn {
+    width: 38px;
+    height: 28px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 999px;
+    background: #2cc854;
+    color: #ffffff;
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+    transition: filter 0.15s ease, transform 0.1s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.qp-send-btn:hover:not(:disabled) {
+    filter: brightness(1.12);
+}
+
+.qp-send-btn:active:not(:disabled) {
+    transform: scale(0.96);
+}
+
+.qp-send-btn:disabled {
+    background: color-mix(in srgb, var(--fg-default) 12%, transparent);
+    color: var(--fg-muted);
+    cursor: not-allowed;
 }

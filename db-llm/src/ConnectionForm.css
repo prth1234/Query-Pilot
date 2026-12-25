@@ -306,6 +306,37 @@ input[type=number] {
     animation: fadeIn 0.3s ease;
 }
 
+/* Validation Summary (shown on submit when fields are invalid) */
+.form-validation-summary {
+    border: 1px solid var(--danger-fg);
+    background: var(--danger-muted);
+    color: var(--danger-fg);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.form-validation-summary ul {
+    margin: 8px 0 0;
+    padding-left: 18px;
+}
+
+.form-validation-summary li {
+    margin: 4px 0;
+}
+
+.validation-summary-link {
+    background: none;
+    border: none;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    text-decoration: underline;
+    text-align: left;
+}
+
 @keyframes fadeIn {
     from {
         opacity: 0;

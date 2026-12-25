@@ -14,7 +14,8 @@ import { dracula } from '@uiw/codemirror-theme-dracula'
 import { tokyoNight } from '@uiw/codemirror-theme-tokyo-night'
 import { createSQLAutocomplete } from './sqlAutocomplete'
 import AIGeneratorButton from './AIGeneratorButton'
-import QueryPilot from './QueryPilot'
+import QueryPilot, { QueryPilotModeControls } from './QueryPilot'
+import { useQueryPilot } from './queryPilotHook'
 import ResultsTable from './ResultsTable'
 import { getAppTheme } from './themes'
 import './QueryEditor.css'
@@ -46,7 +47,26 @@ export const FONT_FAMILIES = [
 
 function QueryEditor({ onExecuteQuery, onCancelQuery, isExecuting, height = 250, schema, isLoadingSchema, importedQuery, onQueryImported, queryResults, queryError, executionTime, theme }) {
     const [query, setQuery] = useState(() => localStorage.getItem('savedQuery') || 'SELECT * FROM your_table;')
-    const [showQueryPilot, setShowQueryPilot] = useState(false)
+    const qp = useQueryPilot()
+    const { registerCell, unregisterCell } = qp
+    const queryRef = useRef(query)
+    const schemaRef = useRef(schema)
+    const qpApiRef = useRef({
+        label: 'Editor',
+        getQuery: () => queryRef.current,
+        getSchema: () => schemaRef.current,
+        applySql: (sql) => setQuery(sql),
+    })
+    const showQueryPilot = qp.mode === 'inline' && qp.activeCellId === 'editor'
+    useEffect(() => {
+        registerCell('editor', qpApiRef)
+        return () => unregisterCell('editor')
+    }, [registerCell, unregisterCell])
+
+    useEffect(() => {
+        queryRef.current = query
+        schemaRef.current = schema
+    })
 
     const [selectedTheme, setSelectedTheme] = useState(() => {
         const saved = localStorage.getItem('editorTheme')
@@ -610,12 +630,19 @@ function QueryEditor({ onExecuteQuery, onCancelQuery, isExecuting, height = 250,
                     </div>
                 </div>
                 <div className="editor-actions">
-                    {/* AI Generator Button */}
+                    {/* AI Generator Button + inline mode controls in the same toolbar row */}
                     <AIGeneratorButton
-                        onClick={() => setShowQueryPilot(!showQueryPilot)}
+                        onClick={() => qp.toggleForCell('editor')}
                         disabled={false}
-                        isGenerating={showQueryPilot}
+                        isGenerating={qp.activeCellId === 'editor'}
                     />
+                    {showQueryPilot && (
+                        <QueryPilotModeControls
+                            mode={qp.mode}
+                            onModeChange={qp.setMode}
+                            onClose={qp.close}
+                        />
+                    )}
 
                     {/* Fullscreen Toggle */}
                     <button
@@ -776,14 +803,23 @@ function QueryEditor({ onExecuteQuery, onCancelQuery, isExecuting, height = 250,
                     >
                         {showQueryPilot && (
                             <Box sx={{ padding: '0 10px 10px 10px' }}>
-                                <QueryPilot 
+                                <QueryPilot
+                                    layout="inline"
+                                    showHeader={false}
+                                    mode={qp.mode}
+                                    onModeChange={qp.setMode}
+                                    targetLabel="Editor"
                                     currentQuery={query}
                                     schema={schema}
+                                    resolveCurrentQuery={() => queryRef.current}
+                                    initialSession={qp.getSession('editor')}
+                                    onSessionChange={(session) => qp.saveSession('editor', session)}
                                     onAccept={(newSql) => {
                                         setQuery(newSql)
-                                        setShowQueryPilot(false)
+                                        qp.clearSession('editor')
+                                        qp.close()
                                     }}
-                                    onClose={() => setShowQueryPilot(false)}
+                                    onClose={() => qp.close()}
                                 />
                             </Box>
                         )}

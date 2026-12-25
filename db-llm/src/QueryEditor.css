@@ -9,8 +9,17 @@
     transition: all 0.3s ease;
     position: relative;
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
     z-index: 100;
     /* Ensure it's above results table */
+}
+
+.query-editor-container > .editor-wrapper {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
 }
 
 .query-editor-container:hover {
