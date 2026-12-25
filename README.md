@@ -12,6 +12,26 @@
   <img src="docs/assets/pillars.svg" alt="Schema-Aware SQL, Fix-and-Retry, Concurrent Cells, Side-by-Side Diff" width="100%" />
 </div>
 
+## Screenshots
+
+### Workspace & SQL Editor
+
+| Database Selection | SQL Editor & Results |
+| :---: | :---: |
+| <img src="docs/assets/screenshots/home.png" alt="Select Your Database and recent workspaces" width="100%" /> | <img src="docs/assets/screenshots/editor.png" alt="SQL Editor with CTE query and results table" width="100%" /> |
+
+### Query Pilot Modes (Inline · Float · Dock)
+
+| Inline | Float | Dock |
+| :---: | :---: | :---: |
+| <img src="docs/assets/screenshots/qp-inline.png" alt="Query Pilot Inline mode" width="100%" /> | <img src="docs/assets/screenshots/qp-float.png" alt="Query Pilot Floating panel mode" width="100%" /> | <img src="docs/assets/screenshots/qp-dock.png" alt="Query Pilot Docked sidebar mode" width="100%" /> |
+
+### Notebook View
+
+<div align="center">
+  <img src="docs/assets/screenshots/notebook.png" alt="Multi-cell SQL Notebook view" width="100%" />
+</div>
+
 ## Architecture
 
 <div align="center">
