@@ -26,6 +26,12 @@
 | :---: | :---: | :---: |
 | <img src="docs/assets/screenshots/qp-inline.png" alt="Query Pilot Inline mode" width="100%" /> | <img src="docs/assets/screenshots/qp-float.png" alt="Query Pilot Floating panel mode" width="100%" /> | <img src="docs/assets/screenshots/qp-dock.png" alt="Query Pilot Docked sidebar mode" width="100%" /> |
 
+### Query Pilot Thinking & Stop Control
+
+<div align="center">
+  <img src="docs/assets/screenshots/qp-thinking.png" alt="Query Pilot inline thinking skeleton with stop button" width="100%" />
+</div>
+
 ### Notebook View
 
 <div align="center">
