@@ -24,13 +24,19 @@
 
 | Inline | Float | Dock |
 | :---: | :---: | :---: |
-| <img src="docs/assets/screenshots/qp-inline.png" alt="Query Pilot Inline mode" width="100%" /> | <img src="docs/assets/screenshots/qp-float.png" alt="Query Pilot Floating panel mode" width="100%" /> | <img src="docs/assets/screenshots/qp-dock.png" alt="Query Pilot Docked sidebar mode" width="100%" /> |
+| <img src="docs/assets/screenshots/qp-inline.png" alt="Query Pilot Inline mode" width="100%" /> | <img src="docs/assets/screenshots/qp-float-v2.png" alt="Query Pilot Floating panel mode" width="100%" /> | <img src="docs/assets/screenshots/qp-dock.png" alt="Query Pilot Docked sidebar mode" width="100%" /> |
 
 ### Query Pilot Thinking & Stop Control
 
-<div align="center">
-  <img src="docs/assets/screenshots/qp-thinking.png" alt="Query Pilot inline thinking skeleton with stop button" width="100%" />
-</div>
+| Inline Thinking | Floating Thinking |
+| :---: | :---: |
+| <img src="docs/assets/screenshots/qp-thinking.png" alt="Query Pilot inline thinking skeleton with stop button" width="100%" /> | <img src="docs/assets/screenshots/qp-thinking-float.png" alt="Query Pilot floating thinking skeleton with stop button" width="100%" /> |
+
+### AI Suggestion Diff View
+
+| Inline Diff | Float Diff | Dock Diff |
+| :---: | :---: | :---: |
+| <img src="docs/assets/screenshots/qp-diff-inline.png" alt="AI Suggestion diff in Inline mode" width="100%" /> | <img src="docs/assets/screenshots/qp-diff-float.png" alt="AI Suggestion diff in Float mode" width="100%" /> | <img src="docs/assets/screenshots/qp-diff-dock.png" alt="AI Suggestion diff in Dock mode" width="100%" /> |
 
 ### Notebook View
 
