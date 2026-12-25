@@ -6,7 +6,7 @@
 
 ## Overview
 
-**Query Pilot** is a full-stack database workspace and AI SQL assistant powered by a FastAPI backend, a React + Vite editor (`db-llm/`), and local LLM inference via Ollama (Llama 3.2). Write natural language, inspect schema-aware SQL diffs side-by-side, execute queries concurrently across SQL and NoSQL engines, and let the fix-and-retry debugger resolve errors automatically.
+**Query Pilot** is a full-stack database workspace and AI SQL assistant powered by a FastAPI backend, a React + Vite editor (`db-llm/`), and LLM inference via Ollama (Llama 3.2). Write natural language, inspect schema-aware SQL diffs side-by-side, execute queries concurrently across SQL and NoSQL engines, and let the fix-and-retry debugger resolve errors automatically.
 
 <div align="center">
   <img src="docs/assets/pillars.svg" alt="Schema-Aware SQL, Fix-and-Retry, Concurrent Cells, Side-by-Side Diff" width="100%" />
@@ -41,7 +41,7 @@
 ## Architecture
 
 <div align="center">
-  <img src="docs/assets/flow.svg" alt="React UI to FastAPI to Local LLM to DB Pool to Results" width="100%" />
+  <img src="docs/assets/flow.svg" alt="React UI to FastAPI to LLM to DB Pool to Results" width="100%" />
 </div>
 
 - **Multi-Threaded & Async Execution:** FastAPI `asyncio` endpoints offload heavy queries to background worker threads so the workspace stays responsive across concurrent notebook cells.
