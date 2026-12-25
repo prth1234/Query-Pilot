@@ -1,4 +1,5 @@
 import { useState, useEffect, useLayoutEffect, useRef, useMemo } from 'react'
+import { createPortal } from 'react-dom'
 import CodeMirror from '@uiw/react-codemirror'
 import { sql } from '@codemirror/lang-sql'
 import { autocompletion } from '@codemirror/autocomplete'
@@ -136,6 +137,7 @@ function QueryEditor({ onExecuteQuery, onCancelQuery, isExecuting, height = 250,
 
     const limitDropdownRef = useRef(null)
     const themeDropdownRef = useRef(null)
+    const themeMenuRef = useRef(null)
     const savedQueriesRef = useRef(null)
     const nameInputRef = useRef(null)
 
@@ -163,7 +165,11 @@ function QueryEditor({ onExecuteQuery, onCancelQuery, isExecuting, height = 250,
             if (limitDropdownRef.current && !limitDropdownRef.current.contains(event.target)) {
                 setShowLimitDropdown(false)
             }
-            if (themeDropdownRef.current && !themeDropdownRef.current.contains(event.target)) {
+            if (
+                themeDropdownRef.current &&
+                !themeDropdownRef.current.contains(event.target) &&
+                !(themeMenuRef.current && themeMenuRef.current.contains(event.target))
+            ) {
                 setShowThemeDropdown(false)
             }
             if (savedQueriesRef.current && !savedQueriesRef.current.contains(event.target)) {
@@ -665,18 +671,22 @@ function QueryEditor({ onExecuteQuery, onCancelQuery, isExecuting, height = 250,
                                 setShowThemeDropdown(!showThemeDropdown)
                                 setShowLimitDropdown(false)
                             }}
+                            title="Editor settings"
+                            aria-label="Editor settings"
                         >
                             <GearIcon size={14} />
                         </button>
                         {showThemeDropdown && (() => {
                             const rect = themeDropdownRef.current?.getBoundingClientRect();
-                            return (
+                            const left = rect
+                                ? Math.max(8, Math.min(rect.right - 320, window.innerWidth - 328))
+                                : 8;
+                            const top = rect ? rect.bottom + 6 : 60;
+                            return createPortal(
                                 <div
+                                    ref={themeMenuRef}
                                     className="dropdown-menu theme-dropdown"
-                                    style={{
-                                        top: rect ? `${rect.bottom + 4}px` : '100%',
-                                        left: rect ? `${rect.right - 320}px` : 'auto',
-                                    }}
+                                    style={{ top: `${top}px`, left: `${left}px` }}
                                 >
                                     <div className="dropdown-header-title">Editor Settings</div>
                                     <div className="dropdown-content-column">
@@ -716,7 +726,27 @@ function QueryEditor({ onExecuteQuery, onCancelQuery, isExecuting, height = 250,
                                             </select>
                                         </div>
 
+                                        <div className="dropdown-divider-vertical"></div>
 
+                                        {/* Query Pilot Flow / Mode */}
+                                        <div className="setting-group">
+                                            <label className="setting-label">Query Pilot Mode</label>
+                                            <div className="theme-list">
+                                                {[
+                                                    { value: 'inline', label: 'Inline' },
+                                                    { value: 'floating', label: 'Float' },
+                                                    { value: 'docked', label: 'Dock' },
+                                                ].map(opt => (
+                                                    <div
+                                                        key={opt.value}
+                                                        className={`dropdown-item ${qp.mode === opt.value ? 'active' : ''}`}
+                                                        onClick={() => qp.setMode(opt.value)}
+                                                    >
+                                                        {opt.label}
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        </div>
 
                                         <div className="dropdown-divider-vertical"></div>
 
@@ -737,7 +767,8 @@ function QueryEditor({ onExecuteQuery, onCancelQuery, isExecuting, height = 250,
                                         </div>
 
                                     </div>
-                                </div>
+                                </div>,
+                                document.body
                             );
                         })()}
                     </div>

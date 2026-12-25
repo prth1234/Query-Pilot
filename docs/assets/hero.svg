@@ -2,7 +2,20 @@
 <title id="qp-hero-t">Query Pilot</title>
 <desc id="qp-hero-d">Schema-aware SQL generation, execution, and self-healing debugging powered by FastAPI, React, and Ollama.</desc>
 <defs>
-<linearGradient id="qp-hero-ttl" x1="0" x2="1"><stop class="g1" offset="0"/><stop class="g2" offset=".55"/><stop class="g3" offset="1"/></linearGradient>
+<linearGradient id="qp-hero-ttl" x1="0%" y1="0%" x2="100%" y2="0%">
+  <stop offset="0%" stop-color="#FF0080">
+    <animate attributeName="stop-color" values="#FF0080;#7928CA;#0070F3;#38BDF8;#FF0080" dur="6s" repeatCount="indefinite"/>
+  </stop>
+  <stop offset="50%" stop-color="#7928CA">
+    <animate attributeName="stop-color" values="#7928CA;#0070F3;#38BDF8;#FF0080;#7928CA" dur="6s" repeatCount="indefinite"/>
+  </stop>
+  <stop offset="100%" stop-color="#38BDF8">
+    <animate attributeName="stop-color" values="#38BDF8;#FF0080;#7928CA;#0070F3;#38BDF8" dur="6s" repeatCount="indefinite"/>
+  </stop>
+</linearGradient>
+<pattern id="qp-lineshadow" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+  <line x1="0" y1="0" x2="0" y2="6" stroke="#E6EDF3" stroke-opacity="0.38" stroke-width="2"/>
+</pattern>
 </defs>
 <style>
 text{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter','Segoe UI',Helvetica,Arial,sans-serif}
@@ -65,7 +78,14 @@ text{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter','Sego
 <circle cx="332" cy="24" r="4.5" class="qp-dot"/>
 <text x="346" y="28.5" font-size="12.5" font-weight="600" letter-spacing="1.4" class="m sky">LOCAL LLM  |  SQL &amp; NOSQL</text>
 
-<text x="450" y="86" text-anchor="middle" font-size="54" font-weight="750" letter-spacing="-1.6" fill="url(#qp-hero-ttl)">Query Pilot</text>
+<!-- Query Pilot Brand Wordmark: Aurora "Query" + Italic Line-Shadow "Pilot" + active green dot -->
+<g transform="translate(450, 88)">
+  <text x="-12" y="0" text-anchor="end" font-size="56" font-weight="750" letter-spacing="-1.6" fill="url(#qp-hero-ttl)">Query</text>
+  <!-- Diagonal striped line-shadow offset behind "Pilot" -->
+  <text x="8" y="4" text-anchor="start" font-size="56" font-weight="800" font-style="italic" letter-spacing="-1.2" fill="url(#qp-lineshadow)">Pilot</text>
+  <text x="4" y="0" text-anchor="start" font-size="56" font-weight="800" font-style="italic" letter-spacing="-1.2" class="fg">Pilot</text>
+  <circle cx="152" cy="-14" r="6" class="qp-dot"/>
+</g>
 
 <text x="450" y="122" text-anchor="middle" font-size="18.5" class="mut qp-tag-1">Schema-aware SQL generation, execution, and self-healing debugging</text>
 <text x="450" y="122" text-anchor="middle" font-size="18.5" class="mut qp-tag-2">Natural language to JOINs across MySQL, PostgreSQL, SQLite, and MongoDB</text>
