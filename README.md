@@ -26,12 +26,6 @@
 | :---: | :---: | :---: |
 | <img src="docs/assets/screenshots/qp-inline.png" alt="Query Pilot Inline mode" width="100%" /> | <img src="docs/assets/screenshots/qp-float-v2.png" alt="Query Pilot Floating panel mode" width="100%" /> | <img src="docs/assets/screenshots/qp-dock.png" alt="Query Pilot Docked sidebar mode" width="100%" /> |
 
-### Query Pilot Thinking & Stop Control
-
-| Inline Thinking | Floating Thinking |
-| :---: | :---: |
-| <img src="docs/assets/screenshots/qp-thinking.png" alt="Query Pilot inline thinking skeleton with stop button" width="100%" /> | <img src="docs/assets/screenshots/qp-thinking-float.png" alt="Query Pilot floating thinking skeleton with stop button" width="100%" /> |
-
 ### AI Suggestion Diff View
 
 | Inline Diff | Float Diff | Dock Diff |
